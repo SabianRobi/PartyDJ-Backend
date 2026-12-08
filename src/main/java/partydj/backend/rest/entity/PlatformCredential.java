@@ -1,9 +1,6 @@
 package partydj.backend.rest.entity;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.MappedSuperclass;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -23,6 +20,7 @@ public abstract class PlatformCredential {
     @UUID
     private String state;
 
+    @Column(length = 512)
     private String token;
     private String refreshToken;
 
